@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#123f34" />
+  <meta name="description" content="CampusLoop is an early-stage student reuse marketplace prototype focused on affordable essentials and nearby exchange in Greenwich, London." />
+  <title>CampusLoop — Student essentials, a second life</title>
+  <style>
+    :root { --ink:#19342c; --forest:#12483a; --forest-2:#0b332a; --mint:#e2f3e9; --mint-2:#cceadb; --cream:#f8f7f0; --white:#fff; --line:#dfe6df; --gray:#68746e; --orange:#f9bb85; --blue:#deedf7; --lavender:#ebe5f9; --shadow:0 18px 50px rgba(19,57,42,.085); }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--cream); font-family:Inter,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.55; }
+    button,input,select,textarea { font:inherit; }
+    button { cursor:pointer; }
+    a { color:inherit; }
+    :focus-visible { outline:3px solid #e4913e; outline-offset:3px; }
+    .wrap { width:min(1190px,calc(100% - 44px));margin:auto; }
+    .small {font-size:.82rem; color:var(--gray);}
+    .pill {display:inline-flex; align-items:center; gap:8px; font-size:.79rem;font-weight:700;border:1px solid #d8e8dd;background:#f4fbf6;color:#285c45;border-radius:999px;padding:7px 12px;}
+    .tag {font-size:.7rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#3a7761;}
+    .dot {display:inline-block;width:7px;height:7px;background:#68b68a;border-radius:50%;}
+    header {position:sticky;top:0;z-index:30;background:rgba(248,247,240,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(14px);}
+    nav {min-height:75px;display:flex;gap:26px;align-items:center;justify-content:space-between;}
+    .brand {display:flex;align-items:center;gap:10px;font-size:1.25rem;font-weight:900;letter-spacing:-.045em;text-decoration:none;white-space:nowrap;}
+    .brand-icon {display:grid;place-items:center;background:var(--forest);color:#fff;border-radius:14px;width:40px;height:40px;font-size:21px;box-shadow:0 5px 15px #173d3222;}
+    .brand span em {font-style:normal;color:#55ad83;}
+    nav .links {display:flex;align-items:center;gap:29px;}
+    nav .links a {font-weight:650;font-size:.9rem;text-decoration:none;color:#466056;}
+    nav .links a:hover {color:var(--forest);}
+    .nav-actions {display:flex;align-items:center;gap:10px;}
+    .btn {border:0;border-radius:12px;display:inline-flex;justify-content:center;align-items:center;gap:9px;padding:12px 18px;font-weight:800;transition:transform .16s,box-shadow .16s,background .16s;white-space:nowrap;text-decoration:none;}
+    .btn:hover {transform:translateY(-1px);}
+    .btn-primary {background:var(--forest);color:white;box-shadow:0 6px 17px #114b3925;}
+    .btn-primary:hover {background:#20684e;}
+    .btn-light {background:#fff;color:var(--forest);border:1px solid #d8e5dc;}
+    .btn-plain {color:var(--forest);background:transparent;}
+    .menu {display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:1.1rem;}
+    .hero {padding:52px 0 58px;}
+    .hero-grid {display:grid;grid-template-columns:1.04fr .96fr;gap:46px;align-items:center;}
+    h1,h2,h3,p {margin-top:0;}
+    h1,h2,.display {font-family:Georgia,"Times New Roman",serif;letter-spacing:-.046em;}
+    h1 {font-size:clamp(3.2rem,5.2vw,5.5rem);font-weight:700;line-height:1.055;margin:24px 0 19px;}
+    h1 .swash {color:#348765;font-style:italic;}
+    .hero p {font-size:1.05rem;max-width:550px;color:#61756a;line-height:1.83;margin-bottom:24px;}
+    .hero-actions {display:flex;gap:11px;flex-wrap:wrap;margin-bottom:25px;}
+    .micro {display:flex;gap:14px;flex-wrap:wrap;color:#66746c;font-size:.78rem;font-weight:600;}
+    .micro span:before {content:"✓";padding-right:6px;color:#2b9b68;font-weight:900;}
+    .stage {height:490px;position:relative;background:linear-gradient(155deg,#d1ead9 0%,#dff3e7 60%,#f9e3c3 140%);border-radius:33px;overflow:hidden;border:1px solid #c6e0d0;box-shadow:var(--shadow);}
+    .stage:after {content:"";position:absolute;width:410px;height:410px;border:2px solid #ffffff88;border-radius:50%;top:-190px;right:-175px;}
+    .stage:before {content:"";position:absolute;width:410px;height:410px;border:2px solid #ffffff88;border-radius:50%;bottom:-270px;left:-180px;}
+    .stage-lead {position:absolute;top:26px;left:30px;font-size:.84rem;font-weight:850;color:#3b725d;letter-spacing:.06em;}
+    .floatcard {position:absolute;background:white;border-radius:19px;box-shadow:0 16px 34px #256d4c26;padding:13px;z-index:2;}
+    .floatcard .media {height:143px;display:grid;place-items:center;border-radius:12px;font-size:74px;line-height:1;}
+    .floatcard strong {display:block;font-size:.89rem;margin-top:11px;}
+    .floatcard span {font-weight:800;font-size:.82rem;color:#2c8364;}
+    .floatcard.one {width:199px;top:72px;left:41px;transform:rotate(-8deg);}
+    .floatcard.two {width:187px;top:52px;right:36px;transform:rotate(8deg);}
+    .floatcard.three {width:180px;bottom:34px;left:138px;transform:rotate(4deg);}
+    .minibubble {position:absolute;right:20px;bottom:60px;z-index:3;background:#123f34;color:#fff;border-radius:18px;padding:14px 17px;max-width:200px;box-shadow:0 12px 25px #122e2926;font-size:.8rem;line-height:1.45;}
+    .minibubble b {display:block;font-size:1rem;margin-bottom:4px;}
+    .section {padding:72px 0;}
+    .section-intro {margin-bottom:26px;}
+    .section-intro h2 {font-size:clamp(2.25rem,3.7vw,3.6rem);line-height:1.15;margin:6px 0 12px;}
+    .section-intro p {max-width:655px;color:#6b796f;}
+    .browse {background:#fff;border-top:1px solid #eff0e9;border-bottom:1px solid #eff0e9;}
+    .toolbar {display:grid;grid-template-columns:minmax(180px,1fr) auto;gap:14px;margin:26px 0 18px;}
+    .searchbox {display:flex;align-items:center;gap:10px;padding:0 16px;border:1px solid var(--line);border-radius:14px;background:#fafbf8;color:#769186;}
+    .searchbox input {width:100%;padding:14px 0;background:transparent;border:0;outline:none;color:var(--ink);}
+    .toolbar select,.field select,.field input,.field textarea {border:1px solid #d5dfd8;background:#fff;border-radius:11px;padding:12px 13px;color:var(--ink);width:100%;}
+    .toolbar select {width:210px;}
+    .chips {display:flex;gap:8px;flex-wrap:wrap;margin:11px 0 22px;}
+    .chip {border:1px solid var(--line);background:white;border-radius:999px;padding:9px 15px;font-size:.84rem;font-weight:700;color:#556c60;}
+    .chip.active {background:var(--forest);border-color:var(--forest);color:white;}
+    .listinghead {display:flex;gap:12px;justify-content:space-between;align-items:center;margin:4px 0 17px;}
+    .listinghead p {margin:0;color:var(--gray);font-size:.88rem;}
+    .listing-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;}
+    .item {border:1px solid #e7e9e1;border-radius:19px;overflow:hidden;background:white;transition:transform .15s,box-shadow .15s;}
+    .item:hover {box-shadow:var(--shadow);transform:translateY(-3px);}
+    .item-media {aspect-ratio:1.3;display:grid;place-items:center;font-size:67px;position:relative;}
+    .item-media .photo {width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
+    .item-media .symbol {font-size:70px;filter:drop-shadow(0 10px 9px #00000013);}
+    .item .chiptop {position:absolute;top:11px;left:11px;background:#fffdfa;color:#37594a;font-size:.66rem;font-weight:800;border-radius:999px;padding:5px 10px;box-shadow:0 2px 11px #00000009;}
+    .save {position:absolute;top:9px;right:9px;background:white;border:0;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;font-size:21px;color:#527461;z-index:2;box-shadow:0 4px 15px #0000000c;}
+    .save[aria-pressed="true"] {color:#d36762;}
+    .item-body {padding:17px;}
+    .item-title {font-size:.98rem;margin-bottom:4px;font-weight:800;line-height:1.45;}
+    .item-detail {font-size:.77rem;color:#7a8880;margin:0 0 13px;}
+    .itemfoot {display:flex;justify-content:space-between;align-items:center;gap:8px;}
+    .price {font-size:1.25rem;font-weight:900;color:#124937;letter-spacing:-.04em;}
+    .price.free {color:#28856b;}
+    .view {border:1px solid #d8e4dc;background:#f7fbf8;color:#245943;padding:8px 11px;border-radius:9px;font-size:.77rem;font-weight:800;}
+    .notice {display:flex;gap:11px;background:#f5f9f3;border:1px solid #dce9d8;padding:13px 16px;border-radius:12px;margin:19px 0 0;color:#537363;font-size:.8rem;}
+    .empty {text-align:center;background:#f9faf5;border:1px dashed #c9d9cb;padding:35px;border-radius:19px;color:#677b6e;grid-column:1/-1;}
+    .feature-band {background:#e2efe5;}
+    .steps {display:grid;grid-template-columns:repeat(3,1fr);gap:19px;}
+    .step {background:white;border:1px solid #d3e6da;border-radius:20px;padding:26px;box-shadow:0 4px 16px #244b390a;}
+    .step-icon {width:52px;height:52px;border-radius:15px;background:#e8f3eb;display:grid;place-items:center;font-size:25px;margin-bottom:25px;}
+    .step h3 {font-size:1.12rem;margin-bottom:9px;}
+    .step p {font-size:.88rem;color:#6b796f;margin:0;}
+    .caution-grid {display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+    .info-panel {background:white;padding:31px;border-radius:19px;border:1px solid #e3eae3;}
+    .info-panel h3 {font-size:1.14rem;margin:0 0 10px;}
+    .info-panel p {color:#5e7469;font-size:.89rem;}
+    .checks {padding:0;margin:14px 0 0;list-style:none;}
+    .checks li {margin:9px 0;font-size:.88rem;display:flex;gap:11px;color:#506a5e;}
+    .checks li:before {content:"✓";color:#2e9369;font-weight:900;}
+    .safety {background:#fff;}
+    .safety-line {background:var(--forest);color:#fff;padding:43px 40px;border-radius:24px;display:flex;justify-content:space-between;align-items:center;gap:25px;}
+    .safety-line h2 {font-size:2rem;margin:0 0 7px;}
+    .safety-line p {max-width:670px;margin:0;color:#cfdfd4;font-size:.9rem;}
+    .safety-line .btn {align-self:center;}
+    footer {background:#102c26;color:#eff6ed;padding:42px 0 29px;}
+    .footer-grid {display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px;padding-bottom:28px;}
+    footer .brand {color:white;}
+    footer p,footer a,footer .small {color:#b7cbc0;font-size:.82rem;}
+    footer a {text-decoration:none;}
+    .footer-grid h4 {margin:7px 0 13px;font-size:.86rem;}
+    .footer-links {display:flex;flex-direction:column;gap:9px;}
+    .footer-bottom {border-top:1px solid #2c4b40;padding-top:17px;color:#aac4b4;font-size:.78rem;}
+    .modal-overlay {display:none;position:fixed;inset:0;background:#091c17bb;z-index:100;place-items:center;padding:15px;overflow:auto;}
+    .modal-overlay.open {display:grid;}
+    .modal {background:#fff;border-radius:24px;width:min(600px,100%);max-height:min(92vh,860px);overflow-y:auto;box-shadow:0 29px 100px #0004;position:relative;}
+    .modal-head {display:flex;justify-content:space-between;align-items:start;gap:12px;padding:27px 29px 13px;}
+    .modal-head h2 {font-size:1.78rem;line-height:1.15;margin:5px 0;}
+    .close {border:0;background:#edf3ec;color:#1b4c39;border-radius:50%;width:36px;height:36px;font-size:22px;flex-shrink:0;}
+    .modal-body {padding:0 29px 27px;}
+    .modal-copy {font-size:.88rem;color:#687d72;margin:5px 0 21px;}
+    .field {margin-bottom:15px;}
+    .field label {display:block;font-size:.79rem;font-weight:800;margin-bottom:5px;}
+    .field textarea {min-height:90px;resize:vertical;}
+    .twocol {display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+    .soft-note {background:#f3f8ef;border:1px solid #dcebd9;padding:13px;border-radius:12px;color:#536b5e;font-size:.79rem;margin:13px 0;}
+    .modal-footer {display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap;}
+    .details-media {height:180px;border-radius:14px;font-size:85px;display:grid;place-items:center;margin:0 0 20px;overflow:hidden;}
+    .details-media img {width:100%;height:100%;object-fit:cover;}
+    .details-rows {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0;}
+    .details-rows div {background:#f5f8f3;border-radius:10px;padding:12px;}
+    .details-rows small {display:block;color:#718378;font-size:.75rem;}
+    .toast {position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#143e31;color:#fff;max-width:calc(100% - 30px);border-radius:12px;padding:13px 21px;z-index:150;box-shadow:0 15px 35px #123b3155;opacity:0;pointer-events:none;transition:.18s;}
+    .toast.on {opacity:1;transform:translate(-50%,0);}
+    .sr-only {position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+    @media(max-width:1030px) {.listing-grid{grid-template-columns:repeat(3,1fr);} .hero-grid{gap:24px;} .stage{height:425px}.floatcard.three{left:94px}.floatcard.one{left:14px}.floatcard.two{right:14px}}
+    @media(max-width:760px) {
+      .wrap{width:min(100% - 30px,1190px);} nav{min-height:65px;} .menu{display:block;} nav .links{display:none;position:absolute;top:65px;left:0;right:0;background:var(--cream);border-bottom:1px solid var(--line);padding:18px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch;gap:17px;} nav .links.open{display:flex;} .nav-actions .btn{padding:10px 12px;font-size:.82rem;} .brand{font-size:1.14rem;}.hero{padding:39px 0 35px;}.hero-grid{grid-template-columns:1fr;}.hero p{font-size:.99rem;}.stage{height:395px;}.floatcard .media{height:116px;}.floatcard.one{width:155px;top:75px;left:17px}.floatcard.two{width:154px;top:56px;right:18px}.floatcard.three{width:152px;left:76px;bottom:18px}.floatcard .media{font-size:57px}.minibubble{right:13px;bottom:37px;max-width:155px;padding:9px;font-size:.69rem}.minibubble b{font-size:.82rem}.section{padding:52px 0}.listing-grid{grid-template-columns:repeat(2,1fr);gap:12px}.item-body{padding:13px}.item-media .symbol{font-size:51px}.item-media{aspect-ratio:1.08}.itemfoot{align-items:start}.price{font-size:1.1rem}.view{font-size:.71rem}.steps,.caution-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1/-1}.safety-line{display:block;padding:29px}.safety-line .btn{margin-top:18px}.toolbar{grid-template-columns:1fr}.toolbar select{width:100%}.twocol{grid-template-columns:1fr}}
+    @media(max-width:480px) {#savedBtn{display:none}nav{gap:8px}.nav-actions{gap:6px}.brand-icon{width:36px;height:36px}.brand{gap:7px}}
+    @media(max-width:400px) {.listing-grid{grid-template-columns:1fr}.item-media{aspect-ratio:1.7}.hero-actions .btn{width:100%}.stage{height:350px}.floatcard.three{left:70px}.floatcard.one{top:60px}.floatcard.two{top:39px}}
+    @media(prefers-reduced-motion:reduce) {html{scroll-behavior:auto} *{transition-duration:0s!important}}
+  </style>
+</head>
+<body>
+<a href="#explore" class="sr-only" id="skip">Skip to marketplace</a>
+<header>
+  <nav class="wrap" aria-label="Main navigation">
+    <a class="brand" href="#top" aria-label="CampusLoop home"><span class="brand-icon" aria-hidden="true">↻</span><span>Campus<span style="color:#46a77e">Loop</span></span></a>
+    <div class="links" id="mobileLinks"><a href="#explore">Explore items</a><a href="#how">How it works</a><a href="#about">The idea</a><a href="#safety">Safety</a></div>
+    <div class="nav-actions"><button class="btn btn-plain" id="savedBtn" aria-label="Show saved listings">♡ <span id="saveCounter">0</span></button><button class="btn btn-primary" id="newListingTop">＋ List an item</button><button class="menu" id="menuBtn" aria-expanded="false" aria-controls="mobileLinks" aria-label="Toggle menu">☰</button></div>
+  </nav>
+</header>
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div><span class="pill"><span class="dot"></span> Greenwich student marketplace · Early prototype</span><h1>Student essentials.<br><span class="swash">A second life.</span></h1><p>Moving in? Moving on? Discover a simpler way for students near Greenwich to give useful things another chapter — without the long journeys or unnecessary spending.</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="#explore">Explore demo listings <span aria-hidden="true">↗</span></a><button class="btn btn-light" id="newListingHero">＋ Create a demo listing</button></div>
+      <div class="micro"><span>Affordable everyday essentials</span><span>Nearby handover concept</span><span>Built around student life</span></div>
+    </div>
+    <div class="stage" aria-label="Illustration of second-hand student essentials"><div class="stage-lead">PASS IT ON. KEEP IT GOING. ↗</div>
+      <div class="floatcard one"><div class="media" style="background:#e7effc" aria-hidden="true">📚</div><strong>Course books</strong><span>From £6</span></div>
+      <div class="floatcard two"><div class="media" style="background:#ffead9" aria-hidden="true">🍳</div><strong>Kitchen essentials</strong><span>From £10</span></div>
+      <div class="floatcard three"><div class="media" style="background:#eee8fc" aria-hidden="true">🪴</div><strong>Room extras</strong><span>Free & low-cost</span></div>
+      <div class="minibubble"><b>↻ One student's extra.</b> Another student's essential.</div>
+    </div>
+  </div>
+</section>
+<section class="section browse" id="explore">
+  <div class="wrap"><div class="section-intro"><span class="tag">The marketplace</span><h2>Find your next <em style="color:#348765">good find.</em></h2><p>Browse a working demonstration of CampusLoop's search and listing experience. These are fictional examples, not offers from real students.</p></div>
+    <div class="toolbar"><label class="searchbox"><span aria-hidden="true">⌕</span><span class="sr-only">Search listings</span><input type="search" id="search" placeholder="Search textbooks, kitchen essentials, storage..." autocomplete="off" /></label><label><span class="sr-only">Sort results</span><select id="sort"><option value="recommended">Sort: Recommended</option><option value="price-asc">Price: Low to high</option><option value="price-desc">Price: High to low</option><option value="newest">Newest first</option></select></label></div>
+    <div class="chips" role="group" aria-label="Filter categories" id="categories"></div>
+    <div class="listinghead"><p id="resultCount" role="status" aria-live="polite"></p><button id="viewMode" class="btn btn-light" style="padding:7px 11px;font-size:.76rem">♡ Saved items</button></div>
+    <div class="listing-grid" id="grid" aria-live="polite"></div>
+    <div class="notice"><span aria-hidden="true">ⓘ</span><div><b>Prototype notice:</b> Sample items are illustrative. Listings you create are saved only in this browser on your device; they are not publicly posted. Live student accounts, messaging and payments are not yet active.</div></div>
+  </div>
+</section>
+<section class="section feature-band" id="how"><div class="wrap"><div class="section-intro"><span class="tag">Simple by design</span><h2>Less searching. <em style="color:#348765">More sharing.</em></h2><p>The proposed service keeps the exchange local and focused on what students actually need.</p></div>
+  <div class="steps"><article class="step"><div class="step-icon">🔍</div><h3>01 · Discover essentials</h3><p>Browse listings for textbooks, kitchen equipment, storage and room accessories in the Greenwich area.</p></article><article class="step"><div class="step-icon">💬</div><h3>02 · Check the details</h3><p>Review condition, price and the suggested collection area. Student email eligibility is planned, but is not active in this prototype.</p></article><article class="step"><div class="step-icon">📍</div><h3>03 · Meet locally</h3><p>The future service will support agreed collection windows and safer public handover locations. Live exchanges are not enabled here.</p></article></div>
+  </div></section>
+<section class="section" id="about"><div class="wrap"><div class="section-intro"><span class="tag">Our starting point</span><h2>A marketplace designed around <em style="color:#348765">term time.</em></h2><p>CampusLoop is being developed as a University of Greenwich venture creation project. We are testing whether time-sensitive, student-focused local discovery offers enough value beyond services people already use.</p></div>
+    <div class="caution-grid"><article class="info-panel"><h3>What this prototype already does</h3><ul class="checks"><li>Searches and filters demonstration items</li><li>Shows item condition, price and location</li><li>Lets visitors save favourite items on their own device</li><li>Lets visitors try creating a local demo listing</li><li>Works across mobile, tablet and desktop</li></ul></article><article class="info-panel"><h3>What still needs real-world validation</h3><ul class="checks"><li>Student-only account creation and email verification</li><li>Real listings shared between different users</li><li>Private messaging, moderation and dispute handling</li><li>Reliable buyer–seller matching across term transitions</li><li>Market demand, affordability and financial viability</li></ul></article></div>
+  </div></section>
+<section class="section safety" id="safety"><div class="wrap"><div class="section-intro"><span class="tag">A responsible pilot</span><h2>Reuse should feel <em style="color:#348765">reassuring.</em></h2><p>Safe design requires more than a friendly interface. Real user verification, moderation and clear handover rules must be established before a public marketplace launch.</p></div>
+  <div class="safety-line"><div><h2>Keep it local. Keep it sensible.</h2><p>For any future student exchange: choose public meeting places, inspect goods before paying, avoid sharing home addresses, and use caution with electrical or restricted items. This demo does not facilitate transactions.</p></div><a href="#explore" class="btn btn-light">Explore the prototype →</a></div></div></section>
+</main>
+<footer><div class="wrap"><div class="footer-grid"><div><a class="brand" href="#top"><span class="brand-icon" aria-hidden="true">↻</span><span>Campus<span style="color:#46a77e">Loop</span></span></a><p style="max-width:370px;margin-top:14px;">A proposed student reuse marketplace for Greenwich, London. An early venture development project by Myo Thein Kyaw.</p></div><div><h4>Explore</h4><div class="footer-links"><a href="#explore">Browse listings</a><a href="#how">How it works</a><a href="#about">The venture</a></div></div><div><h4>About the pilot</h4><div class="footer-links"><a href="#safety">Safety guidance</a><a href="#about">What's being tested</a><a href="https://www.gre.ac.uk/sustain/individual-action" target="_blank" rel="noopener noreferrer">University reuse activities ↗</a></div></div></div><div class="footer-bottom">© <span id="year"></span> CampusLoop · Concept demonstration for BUSI1852 Venture Creation. Independent student project; not an official University of Greenwich service or endorsement. No real transactions are processed.</div></div></footer>
+<div class="modal-overlay" id="overlay" aria-hidden="true"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div><span class="tag" id="modalEyebrow">CampusLoop</span><h2 id="modalTitle">Create a demo listing</h2></div><button class="close" id="closeModal" aria-label="Close dialog">×</button></div><div class="modal-body" id="modalBody"></div></section></div>
+<div role="status" aria-live="polite" class="toast" id="toast"></div>
+<script>
+(function(){'use strict';
+const $=id=>document.getElementById(id);
+const categories=['All items','Books & study','Kitchen','Room & decor','Storage','Tech accessories'];
+const accents={ 'Books & study':['#dce8f5','📚'], 'Kitchen':['#fbe7d7','🍳'], 'Room & decor':['#e9e3f5','🪴'], 'Storage':['#deeee6','🧺'], 'Tech accessories':['#ebebf0','🎧'] };
+const sample=[
+{id:'s1',title:'Business strategy textbooks',category:'Books & study',price:8,condition:'Good',location:'Greenwich campus area',description:'Illustrative example of a pair of course textbooks with light highlighting.'},
+{id:'s2',title:'Kitchen starter set',category:'Kitchen',price:12,condition:'Very good',location:'East Greenwich',description:'Example listing: two saucepans and everyday kitchen utensils.'},
+{id:'s3',title:'Small indoor plant pot',category:'Room & decor',price:0,condition:'Good',location:'Greenwich town centre',description:'Illustrative free-to-collect plant pot, suitable for a desk.'},
+{id:'s4',title:'Under-bed storage boxes',category:'Storage',price:6,condition:'Very good',location:'Maze Hill area',description:'Two simple storage boxes, shown here as sample inventory.'},
+{id:'s5',title:'USB-C charging cable',category:'Tech accessories',price:4,condition:'Good',location:'Greenwich campus area',description:'An illustrative listing for a compatible charging cable.'},
+{id:'s6',title:'Introductory statistics book',category:'Books & study',price:7,condition:'Fair',location:'Deptford area',description:'Demonstration textbook listing; edition and condition would need checking.'},
+{id:'s7',title:'Reusable glass containers',category:'Kitchen',price:5,condition:'Good',location:'Cutty Sark area',description:'Example set of three meal-preparation containers.'},
+{id:'s8',title:'Desk lamp',category:'Room & decor',price:10,condition:'Good',location:'Greenwich town centre',description:'Example only. Electrical items would require additional safety rules before a live marketplace launch.'},
+{id:'s9',title:'Foldable laundry basket',category:'Storage',price:0,condition:'Good',location:'West Greenwich',description:'Illustrative giveaway listing for student accommodation.'},
+{id:'s10',title:'Notebook and file bundle',category:'Books & study',price:3,condition:'New',location:'Greenwich campus area',description:'Unopened stationery bundle shown as a demonstration.'},
+{id:'s11',title:'Mug and plate set',category:'Kitchen',price:4,condition:'Very good',location:'Maze Hill area',description:'Demonstration item set for a new student.'},
+{id:'s12',title:'Laptop sleeve',category:'Tech accessories',price:6,condition:'Good',location:'Deptford area',description:'Illustrative protective sleeve for a medium laptop.'}
+];
+let userItems=[];let saved=[];try{userItems=JSON.parse(localStorage.getItem('cl_items_v1')||'[]');saved=JSON.parse(localStorage.getItem('cl_saved_v1')||'[]');if(!Array.isArray(userItems))userItems=[];if(!Array.isArray(saved))saved=[];}catch(e){userItems=[];saved=[];}
+let active='All items',onlySaved=false,term='',sort='recommended',selected=null,lastFocus=null;
+const clean=t=>String(t??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]));
+function allItems(){return [...userItems,...sample];}
+function photoHTML(i){const a=accents[i.category]||['#dfebe6','📦'];return i.photo?'<img class="photo" src="'+i.photo+'" alt="Uploaded photo for '+clean(i.title)+'" />':'<span class="symbol" aria-hidden="true">'+a[1]+'</span>';}
+function render(){const q=term.trim().toLowerCase();let arr=allItems().filter(i=>(active==='All items'||i.category===active) && (!onlySaved||saved.includes(i.id)) && (!q||(i.title+' '+i.category+' '+i.description+' '+i.location).toLowerCase().includes(q))); if(sort==='price-asc')arr.sort((a,b)=>a.price-b.price);if(sort==='price-desc')arr.sort((a,b)=>b.price-a.price);if(sort==='newest')arr.sort((a,b)=>String(b.id).localeCompare(String(a.id)));
+  $('resultCount').textContent=arr.length+' '+(onlySaved?'saved ':'')+'item'+(arr.length===1?'':'s')+' · '+(userItems.length?'includes your local demo listings':'illustrative demo listings');$('saveCounter').textContent=saved.length;$('viewMode').textContent=onlySaved?'↩ Show all items':'♡ Saved items';
+  $('categories').innerHTML=categories.map(c=>'<button class="chip '+(active===c?'active':'')+'" data-cat="'+clean(c)+'" aria-pressed="'+(active===c)+'">'+clean(c)+'</button>').join('');
+  $('grid').innerHTML=arr.length?arr.map(i=>{const a=accents[i.category]||['#dfebe6','📦'];return '<article class="item"><div class="item-media" style="background:'+a[0]+'">'+photoHTML(i)+'<span class="chiptop">'+(i.id.startsWith('s')?'Sample item':'Your local draft')+'</span><button class="save" data-save="'+i.id+'" aria-label="'+(saved.includes(i.id)?'Remove from':'Add to')+' saved items" aria-pressed="'+saved.includes(i.id)+'">'+(saved.includes(i.id)?'♥':'♡')+'</button></div><div class="item-body"><div class="item-title">'+clean(i.title)+'</div><p class="item-detail">'+clean(i.category)+' · '+clean(i.condition)+'<br>'+clean(i.location)+'</p><div class="itemfoot"><span class="price '+(i.price===0?'free':'')+'">'+(i.price===0?'Free':'£'+i.price.toFixed(2).replace(/\.00$/,''))+'</span><button class="view" data-view="'+i.id+'">View item ↗</button></div></div></article>'}).join(''):'<div class="empty"><div style="font-size:34px">🔎</div><h3>No items match this search</h3><p>Try a different search or category.</p><button id="resetFilters" class="btn btn-light">Clear filters</button></div>';
+}
+function persist(){try{localStorage.setItem('cl_items_v1',JSON.stringify(userItems));localStorage.setItem('cl_saved_v1',JSON.stringify(saved));}catch(e){flash('Browser storage is full or unavailable.');}}
+function flash(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>el.classList.remove('on'),3200);}
+function openModal(){lastFocus=document.activeElement;$('overlay').classList.add('open');$('overlay').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(()=>$('closeModal').focus(),0);}
+function closeModal(){$('overlay').classList.remove('open');$('overlay').setAttribute('aria-hidden','true');document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+function createForm(){selected=null;$('modalEyebrow').textContent='Try the marketplace';$('modalTitle').textContent='Create a demo listing';$('modalBody').innerHTML='<p class="modal-copy">Make a listing to explore the future CampusLoop experience. It is saved only on this device and is <b>not</b> published to other people.</p><form id="listingForm"><div class="field"><label for="itemTitle">Item title</label><input id="itemTitle" required maxlength="64" placeholder="e.g., Small kitchen starter set" /></div><div class="twocol"><div class="field"><label for="itemCategory">Category</label><select id="itemCategory" required>'+categories.slice(1).map(c=>'<option>'+clean(c)+'</option>').join('')+'</select></div><div class="field"><label for="itemPrice">Price in GBP (£)</label><input type="number" id="itemPrice" min="0" max="9999" step="0.01" required value="0" /></div></div><div class="twocol"><div class="field"><label for="itemCondition">Condition</label><select id="itemCondition"><option>New</option><option>Very good</option><option selected>Good</option><option>Fair</option></select></div><div class="field"><label for="itemArea">Broad collection area</label><select id="itemArea"><option>Greenwich campus area</option><option>Greenwich town centre</option><option>Maze Hill area</option><option>Deptford area</option><option>East Greenwich</option></select></div></div><div class="field"><label for="itemDesc">Description</label><textarea id="itemDesc" required maxlength="450" placeholder="Describe the item and its condition. Do not include personal contact information or a home address."></textarea></div><div class="field"><label for="itemPhoto">Optional photo (JPG/PNG/WebP, under 250 KB)</label><input type="file" id="itemPhoto" accept="image/jpeg,image/png,image/webp" /></div><div class="soft-note">🔒 No account details are collected. This form is a local demonstration; no submission reaches a server, university system or another student.</div><div class="modal-footer"><button class="btn btn-light" type="button" id="cancelForm">Cancel</button><button class="btn btn-primary" type="submit">Save demo listing</button></div></form>';$('cancelForm').onclick=closeModal;$('listingForm').addEventListener('submit',submitListing);openModal();}
+function submitListing(e){e.preventDefault();const title=$('itemTitle').value.trim(),description=$('itemDesc').value.trim(),price=Number($('itemPrice').value);if(!title||!description||!Number.isFinite(price)||price<0||price>9999)return;const item={id:'u'+Date.now()+'_'+Math.floor(Math.random()*10000),title:title.slice(0,64),description:description.slice(0,450),category:$('itemCategory').value,price,condition:$('itemCondition').value,location:$('itemArea').value};const photo=$('itemPhoto').files[0];if(photo){if(!['image/jpeg','image/png','image/webp'].includes(photo.type)||photo.size>250000){flash('Please use JPG, PNG or WebP under 250 KB.');return;}const rd=new FileReader();rd.onload=()=>{item.photo=String(rd.result);addItem(item)};rd.readAsDataURL(photo);}else addItem(item);}
+function addItem(item){userItems.unshift(item);persist();closeModal();active='All items';onlySaved=false;term='';$('search').value='';render();$('explore').scrollIntoView({behavior:'smooth'});flash('Demo listing saved on this device only.');}
+function viewItem(id){const i=allItems().find(v=>v.id===id);if(!i)return;selected=i;const a=accents[i.category]||['#ddecdf','📦'];$('modalEyebrow').textContent=i.id.startsWith('s')?'Illustrative item — not for sale':'Your locally saved listing';$('modalTitle').textContent=i.title;$('modalBody').innerHTML='<div class="details-media" style="background:'+a[0]+'">'+(i.photo?'<img src="'+i.photo+'" alt="Uploaded item photograph">':a[1])+'</div><div class="price">'+(i.price===0?'Free':'£'+i.price.toFixed(2))+'</div><p style="margin-top:13px">'+clean(i.description)+'</p><div class="details-rows"><div><small>Condition</small><b>'+clean(i.condition)+'</b></div><div><small>Proposed pickup area</small><b>'+clean(i.location)+'</b></div></div><div class="soft-note">This is a research prototype. Real buyers and sellers cannot contact one another or arrange purchases through the website.</div><div class="modal-footer"><button class="btn btn-light" id="closeDetails">Close</button>'+(i.id.startsWith('u')?'<button class="btn btn-light" id="deleteOwn">Delete my draft</button>':'')+'<button class="btn btn-primary" id="toggleDetailsSave">'+(saved.includes(id)?'♥ Saved':'♡ Save item')+'</button></div>';$('closeDetails').onclick=closeModal;if(i.id.startsWith('u'))$('deleteOwn').onclick=()=>{if(confirm('Delete this locally saved draft?')){userItems=userItems.filter(v=>v.id!==id);saved=saved.filter(v=>v!==id);persist();render();closeModal();flash('Draft removed.')}};$('toggleDetailsSave').onclick=()=>{toggleSave(id);$('toggleDetailsSave').textContent=saved.includes(id)?'♥ Saved':'♡ Save item';};openModal();}
+function toggleSave(id){saved=saved.includes(id)?saved.filter(v=>v!==id):[...saved,id];persist();render();flash(saved.includes(id)?'Added to saved items':'Removed from saved items');}
+$('grid').addEventListener('click',e=>{const s=e.target.closest('[data-save]'),v=e.target.closest('[data-view]');if(s)toggleSave(s.dataset.save);if(v)viewItem(v.dataset.view);if(e.target.id==='resetFilters'){active='All items';onlySaved=false;term='';$('search').value='';render();}});
+$('categories').addEventListener('click',e=>{const el=e.target.closest('[data-cat]');if(el){active=el.dataset.cat;render();}});
+$('search').oninput=e=>{term=e.target.value;render();};$('sort').onchange=e=>{sort=e.target.value;render();};
+function showSaved(){onlySaved=!onlySaved;render();$('explore').scrollIntoView({behavior:'smooth'});} $('savedBtn').onclick=showSaved;$('viewMode').onclick=showSaved;$('newListingTop').onclick=createForm;$('newListingHero').onclick=createForm;$('closeModal').onclick=closeModal;$('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('overlay').classList.contains('open'))closeModal();if(e.key==='Tab'&&$('overlay').classList.contains('open')){let f=[...$('overlay').querySelectorAll('button,input,select,textarea,a[href]')].filter(x=>!x.disabled);if(!f.length)return;let first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+$('menuBtn').onclick=()=>{const menu=$('mobileLinks'),on=menu.classList.toggle('open');$('menuBtn').setAttribute('aria-expanded',String(on));};$('mobileLinks').querySelectorAll('a').forEach(a=>a.onclick=()=>{$('mobileLinks').classList.remove('open');$('menuBtn').setAttribute('aria-expanded','false')});
+$('year').textContent=new Date().getFullYear();render();
+})();
+</script>
+</body>
+</html>
