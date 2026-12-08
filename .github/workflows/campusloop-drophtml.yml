@@ -1,0 +1,44 @@
+name: Publish CampusLoop demo to DropHTML
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "campusloop/**"
+      - ".github/workflows/campusloop-drophtml.yml"
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Upload static site and verify public link
+        shell: bash
+        run: |
+          set -euo pipefail
+          response="$(curl --fail-with-body --retry 2 --connect-timeout 12 --max-time 70 -sS -X POST https://drophtml.page/deploy -H 'Content-Type: text/html' --data-binary @campusloop/index.html)"
+          url="$(printf '%s' "$response" | python3 -c 'import json,sys; print(json.load(sys.stdin)["url"])')"
+          expires="$(printf '%s' "$response" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("expires_at", "not provided"))')"
+          echo "Website URL: $url"
+          echo "Expiry: $expires"
+          {
+            echo '## CampusLoop public demonstration website'
+            echo
+            echo "Live URL: $url"
+            echo
+            echo "Automatic expiry: $expires"
+          } >> "$GITHUB_STEP_SUMMARY"
+          for attempt in 1 2 3 4 5; do
+            status="$(curl -L -sS -o /tmp/campusloop_verify.html -w '%{http_code}' --connect-timeout 8 --max-time 25 "$url" || true)"
+            if [[ "$status" = "200" ]] && grep -q 'CampusLoop' /tmp/campusloop_verify.html; then
+              echo "VERIFIED_LIVE_URL=$url"
+              echo "VERIFIED_HTTP_STATUS=200"
+              exit 0
+            fi
+            echo "Link check attempt $attempt returned $status"
+            sleep 4
+          done
+          echo "Host returned a URL but content verification failed" >&2
+          exit 1
