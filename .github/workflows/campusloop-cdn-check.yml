@@ -1,0 +1,28 @@
+name: Verify CampusLoop permanent CDN address
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/campusloop-cdn-check.yml"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify pinned GitHub source over free HTTPS CDN
+        shell: bash
+        run: |
+          set -euo pipefail
+          url="https://rawcdn.githack.com/Mainangugi/-Maina-Ngugi-.github.io/bcb2a83868c915bb64b751e0db27fa5747f99d1d/campusloop/index.html"
+          code="$(curl -L --retry 2 --connect-timeout 10 --max-time 45 -sS -D /tmp/headers -o /tmp/webpage -w '%{http_code}' "$url")"
+          echo "HTTP_STATUS=$code"
+          grep -i 'content-type:' /tmp/headers | tail -1 || true
+          test "$code" = "200"
+          grep -q 'CampusLoop' /tmp/webpage
+          echo "VERIFIED_PUBLIC_CDN_URL=$url"
+          {
+            echo '## Permanent Git-backed CampusLoop public page'
+            echo "$url"
+            echo "HTTP response: $code"
+          } >> "$GITHUB_STEP_SUMMARY"
